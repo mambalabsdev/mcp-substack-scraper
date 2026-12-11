@@ -6,6 +6,8 @@
 
 An MCP server for the Mamba Labs [Substack Newsletter and Posts Scraper](https://apify.com/mambalabs/substack-scraper) actor on Apify. Give it Substack publications or keywords. It returns publication profiles and posts as flat rows.
 
+![Substack Newsletter and Posts Scraper output sample](docs/screenshots/substack-scraper.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)

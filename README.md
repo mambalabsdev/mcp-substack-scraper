@@ -23,6 +23,7 @@ An MCP server for the Mamba Labs [Substack Newsletter and Posts Scraper](https:/
 
 - **Publications**: name, author, tagline, subscriber count as Substack shows it (`subscriber_count_text`, and `subscriber_count_min` as a number), subscriber tier text, and monthly, yearly, and founding plan prices.
 - **Posts**: title, URL, date, `audience` (free, paid, or founding), likes, comments, restacks, word count, bylines, and tags. Optional post text with `include_body`.
+- **Publishing cadence**: posts in the last 30 and 90 days, median days between posts, and the latest post date on each publication row, with `include_cadence`.
 - **Search**: keyword search across Substack posts, returned as posts or as the publications behind them.
 
 All of the work runs on Apify. This package is a thin client that starts the actor run, waits for it, and hands back the dataset rows.
@@ -94,6 +95,7 @@ Every buyer facing input of the actor, unchanged. Omitted inputs take the actor'
 | `since_days` | string | Optional. Skip posts older than this many days. 0 or empty keeps every post up to the max Default 0 |
 | `include_publication_row` | string | true to return one publication row per listed publication (name, author, subscribers, paid plan prices), billed as a publication row. false returns only post rows Default true |
 | `include_body` | string | true to add the post text (up to 20,000 characters) to each post row of a listed publication. A paid post gives its free preview. Reads one more page per post; no extra charge Default false |
+| `include_cadence` | string | true to add cadence_posts_read, posts_last_30_days, posts_last_90_days, median_days_between_posts, and latest_post_date to the publication row of each listed publication, counted over the posts this run read. No extra charge. Default false |
 | `max_charge_usd` | string | Optional. The run stops before it would charge more than this |
 | `proxy_mode` | string | How pages are fetched Default auto |
 

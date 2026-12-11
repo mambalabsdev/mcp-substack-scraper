@@ -220,6 +220,7 @@ server.registerTool(
       since_days: z.string().optional().describe("Optional. Skip posts older than this many days. 0 or empty keeps every post up to the max. Default 0."),
       include_publication_row: z.string().optional().describe("true to return one publication row per listed publication (name, author, subscribers, paid plan prices), billed as a publication row. false returns only post rows. Default true."),
       include_body: z.string().optional().describe("true to add the post text (up to 20,000 characters) to each post row of a listed publication. A paid post gives its free preview. Reads one more page per post; no extra charge. Default false."),
+      include_cadence: z.string().optional().describe("true to add cadence_posts_read, posts_last_30_days, posts_last_90_days, median_days_between_posts, and latest_post_date to the publication row of each listed publication, counted over the posts this run read. No extra charge. Default false."),
       max_charge_usd: z.string().optional().describe("Optional. The run stops before it would charge more than this."),
       proxy_mode: z.enum(["auto", "direct"]).optional().describe("How pages are fetched. Default auto."),
     },
